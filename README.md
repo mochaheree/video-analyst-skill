@@ -38,6 +38,26 @@ Or install it for your user by placing it under `~/.claude/skills/video-analyst/
 
 Restart/reload Claude Code if the skill is not detected. Invoke it by asking Claude to use the `video-analyst` skill, or by using the skill's slash command if your Claude Code version exposes it.
 
+### Other AI agents
+
+`SKILL.md` is an open format that other coding agents also read. Clone the skill into the folder your agent uses:
+
+| Agent | Project folder | User folder (all projects) |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Gemini CLI | `.gemini/skills/` or `.agents/skills/` | `~/.gemini/skills/` or `~/.agents/skills/` |
+| Cursor | `.cursor/skills/` or `.agents/skills/` | `~/.cursor/skills/` or `~/.agents/skills/` |
+| GitHub Copilot | `.github/skills/` or `.agents/skills/` | `~/.copilot/skills/` or `~/.agents/skills/` |
+
+For every agent in the table except Claude Code, this one command works:
+
+```bash
+git clone https://github.com/mochaheree/video-analyst-skill.git .agents/skills/video-analyst
+```
+
+The agent needs a vision-capable model and permission to run local commands. This skill was written for Claude Code and has not been tested in the other agents. Folder locations can change, so check your agent's documentation if the skill is not detected.
+
 ## Requirements
 
 Minimum:
