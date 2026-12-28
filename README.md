@@ -67,7 +67,7 @@ Minimum:
 
 Optional Python packages:
 - `opencv-python`
-- `scenedetect[opencv]` (install package as `scenedetect[opencv]`; no leading space)
+- `scenedetect` 0.7 or newer (scene boundary suggestions)
 - `numpy`
 - `Pillow`
 - `librosa` (optional audio feature analysis; may require compatible NumPy/SciPy versions)

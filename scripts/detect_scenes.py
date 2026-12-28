@@ -15,7 +15,7 @@ def main():
         from scenedetect import open_video, SceneManager
         from scenedetect.detectors import ContentDetector
     except ImportError:
-        sys.exit("PySceneDetect missing. Install with: python -m pip install 'scenedetect[opencv]'")
+        sys.exit('PySceneDetect missing. Install with: python -m pip install "scenedetect>=0.7"')
 
     video = open_video(str(args.video))
     manager = SceneManager()
@@ -24,14 +24,15 @@ def main():
         min_scene_len=max(1, int(args.min_scene_seconds * video.frame_rate))
     ))
     manager.detect_scenes(video)
-    scenes = manager.get_scene_list()
+    # start_in_scene: a video without cuts is one full-length scene, not an empty list.
+    scenes = manager.get_scene_list(start_in_scene=True)
     output = []
     for i, (start, end) in enumerate(scenes, 1):
         output.append({
             "scene": i,
-            "start_seconds": round(start.get_seconds(), 3),
-            "end_seconds": round(end.get_seconds(), 3),
-            "duration_seconds": round(end.get_seconds() - start.get_seconds(), 3),
+            "start_seconds": round(start.seconds, 3),
+            "end_seconds": round(end.seconds, 3),
+            "duration_seconds": round(end.seconds - start.seconds, 3),
             "start_timecode": str(start),
             "end_timecode": str(end)
         })
