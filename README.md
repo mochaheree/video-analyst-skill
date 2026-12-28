@@ -4,6 +4,22 @@ A universal, adaptive video-analysis skill that produces both a technical breakd
 
 ## Install
 
+Clone into your project (run from the project root):
+
+```bash
+git clone https://github.com/mochaheree/video-analyst-skill.git .claude/skills/video-analyst
+```
+
+Or install it for all your projects:
+
+```bash
+git clone https://github.com/mochaheree/video-analyst-skill.git "$HOME/.claude/skills/video-analyst"
+```
+
+To update later, run `git pull` inside the cloned folder.
+
+### Manual install
+
 Copy the `video-analyst` directory into your project:
 
 ```text
@@ -75,3 +91,7 @@ Then ask Claude Code:
 - Audio beat/onset analysis is not equivalent to musical understanding.
 - The skill relies on a vision-capable model to interpret extracted frames; extraction scripts alone do not perform semantic analysis.
 - URLs are not automatically downloadable. Use a permitted local copy or an authorized retrieval integration.
+
+## License
+
+Released under the [MIT License](LICENSE).
